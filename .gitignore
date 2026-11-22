@@ -31,3 +31,9 @@ bin/
 # fabric
 
 run/
+libs/lycanitesmobs-0.1.0-alpha.jar
+
+# Local analysis and temporary files
+/temp/
+
+docs/jlme/

@@ -4,6 +4,7 @@
   "package": "com.blue.bluesclient.mixins",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "forge.ForgeHooksOutgoingDamageMixin"
   ],
   "client": [
     "tooltip.TooltipPositionMixin"

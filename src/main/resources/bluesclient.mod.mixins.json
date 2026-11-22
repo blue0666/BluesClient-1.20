@@ -1,4 +1,5 @@
 {
+  "plugin": "com.blue.bluesclient.modmixins.BluesClientMixinPlugin",
   "required": true,
   "minVersion": "0.8.5",
   "package": "com.blue.bluesclient.modmixins",
@@ -13,6 +14,10 @@
     "defaultRequire": 1
   },
   "mixins": [
-
+    "qualityequipment.QualityLoaderDevMixin",
+    "qualityequipment.ReforgingStationScreenMixin",
+    "mafglib.ReforgeWhitelistButtonMixin",
+    "firstaid.SynchedEntityDataWrapperMixin",
+    "firstaid.LivingEntityHealthAccessor"
   ]
 }

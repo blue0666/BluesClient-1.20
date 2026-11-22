@@ -5,7 +5,7 @@ plugins {
 
 sourceCompatibility = targetCompatibility = JavaVersion.VERSION_17
 
-archivesBaseName = project.archives_base_name
+archivesBaseName = "${project.archives_base_name}-${project.minecraft_version}"
 version = project.mod_version
 group = project.maven_group
 
@@ -62,9 +62,23 @@ dependencies {
     modCompileOnly "curse.maven:tooltip-overhaul-1327508:8380594"
     modRuntimeOnly "curse.maven:tooltip-overhaul-1327508:8380594"
 
+    modCompileOnly "curse.maven:quality-equipment-reforked-1338186:9024806"
+    modRuntimeOnly "curse.maven:quality-equipment-reforked-1338186:9024806"
+
+    modCompileOnly "curse.maven:first-aid-276837:5531834"
+    modRuntimeOnly "curse.maven:first-aid-276837:5531834"
+
     modRuntimeOnly "dev.architectury:architectury-forge:9.2.14"
     modCompileOnly "curse.maven:locks-reborn-1509054:8886144"
     modRuntimeOnly "curse.maven:locks-reborn-1509054:8886144"
+
+    modCompileOnly files("libs/jlme-1.20.1forge-ver1.9a-all.jar")
+    modCompileOnly files("libs/pml-1.0.5b-all.jar")
+
+    modRuntimeOnly files("libs/jlme-1.20.1forge-ver1.9a-all.jar")
+    modRuntimeOnly files("libs/pml-1.0.5b-all.jar")
+    modRuntimeOnly "io.github.llamalad7:mixinextras-forge:0.4.1"
+    forgeRuntimeLibrary "io.github.llamalad7:mixinextras-common:0.4.1"
     // choose what mappings you want to use here
     // leave this uncommented if you want to use
     // fabricmc's yarn mappings, or feel free

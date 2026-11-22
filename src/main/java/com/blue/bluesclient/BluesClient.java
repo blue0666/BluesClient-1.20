@@ -1,8 +1,13 @@
 package com.blue.bluesclient;
 
 import com.blue.bluesclient.config.BCKeybinds;
+import com.blue.bluesclient.config.BCConfigHandler;
+import com.blue.bluesclient.config.gui.BCConfigScreen;
+import fi.dy.masa.malilib.config.ConfigManager;
+import org.thinkingstudio.mafglib.util.ForgePlatformUtils;
 import com.blue.bluesclient.feat.tooltip.MoreToolTips;
 import com.blue.bluesclient.feat.tooltip.TooltipScrollerHandler;
+import com.blue.bluesclient.feat.damagedisplay.IncomingDamageDisplayHandler;
 import net.minecraft.client.MinecraftClient;
 
 import net.minecraftforge.common.MinecraftForge;
@@ -24,6 +29,8 @@ public class BluesClient {
 
     public BluesClient() {
 
+        ForgePlatformUtils.getInstance().registerModConfigScreen("bluesclient", BCConfigScreen::new);
+
         // This is our mod's event bus, used for things like registry or lifecycle events
         IEventBus MOD_BUS = FMLJavaModLoadingContext.get().getModEventBus();
 
@@ -38,6 +45,7 @@ public class BluesClient {
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(MoreToolTips.class);
         MinecraftForge.EVENT_BUS.register(TooltipScrollerHandler.class);
+        MinecraftForge.EVENT_BUS.register(IncomingDamageDisplayHandler.class);
         // For more information on how to deal with events in Forge,
         // like automatically subscribing an entire class to an event bus
         // or using static methods to listen to events,
@@ -50,11 +58,11 @@ public class BluesClient {
 
     private void clientSetup(final FMLClientSetupEvent event) {
         LOGGER.info("Hey, we're on Minecraft version {}!", MinecraftClient.getInstance().getGameVersion());
-        event.enqueueWork(BCKeybinds::init);
+        event.enqueueWork(() -> {
+            ConfigManager.getInstance().registerConfigHandler("bluesclient", BCConfigHandler.INSTANCE);
+            BCConfigHandler.INSTANCE.load();
+            BCKeybinds.init();
+        });
     }
 
-    @SubscribeEvent
-    public void kaboom(ExplosionEvent.Detonate event) {
-        LOGGER.info("Kaboom! Something just blew up in {}!", event.getLevel());
-    }
 }
