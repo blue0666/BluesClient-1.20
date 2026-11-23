@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
 import fi.dy.masa.malilib.config.options.ConfigHotkey;
+import fi.dy.masa.malilib.config.options.ConfigInteger;
 import fi.dy.masa.malilib.config.options.ConfigOptionList;
 import fi.dy.masa.malilib.config.options.ConfigStringList;
 
@@ -18,14 +19,16 @@ public final class BCConfig {
     public static final ConfigBoolean MoreToolTips = new ConfigBoolean("额外物品信息",true,"鼠标对准物品按下shift看到铁砧惩罚次数，冲突附魔等信息");
     public static final ConfigBoolean ToolTipScroller = new ConfigBoolean("物品信息滚动",true,"鼠标对准物品按下shift+滚轮上下拖动物品信息");
     public static final ConfigBoolean AutoReforge = new ConfigBoolean("自动重铸", false, "颜色与类别是取或关系");
-    public static final ConfigOptionList ReforgeColor = new ConfigOptionList(
-            "重铸台：颜色", ReforgeColorLevel.BLUE,
-            "");
-    public static final ConfigStringList ReforgeQualityWhitelist = new ConfigStringList(
-            "重铸台：类别", ImmutableList.of(),
-            "");
+    public static final ConfigOptionList ReforgeColor = new ConfigOptionList("重铸台：颜色", ReforgeColorLevel.BLUE, "");
 
-
+    public static final ConfigStringList ReforgeQualityWhitelist = new ConfigStringList("重铸台：类别", ImmutableList.of(), "");
+    public static final ConfigStringList EntityGlowList = new ConfigStringList(
+            "实体高亮列表", ImmutableList.of("lycanitesmobs:banshee"),
+            "填写格式为实体类型键名，例如 minecraft:creeper");
+    public static final ConfigStringList VillagerGlowList = new ConfigStringList(
+            "村民高亮列表", ImmutableList.of("librarian:true:GOLD", "cleric:true:BLUE"), "");
+    public static final ConfigStringList ContainerGlowList = new ConfigStringList(
+            "容器高亮列表", ImmutableList.of("minecraft:chest"), "填写方块键名，例如 minecraft:chest");
 
     public static final ConfigHotkey OPEN_WINDOW = new ConfigHotkey(
                     "打开菜单",
@@ -33,6 +36,29 @@ public final class BCConfig {
                     "打开 BluesClient 设置菜单",
                     "打开 BluesClient 设置菜单"
             );
+    public static final ConfigHotkey TOGGLE_ENTITY_GLOW = new ConfigHotkey(
+            "切换实体高亮列表", "", "切换实体高亮列表总开关");
+    public static final ConfigHotkey TOGGLE_CONTAINER_GLOW = new ConfigHotkey(
+            "切换容器高亮列表", "", "切换容器高亮列表总开关");
+
+    public static final ConfigBoolean EntityGlow = new ConfigBoolean(
+            "实体高亮", false, "客户端透视高亮实体");
+    public static final ConfigBoolean DragonGlow = new ConfigBoolean("龙高亮（IAF）", false, "");
+    public static final ConfigBoolean PixieGlow = new ConfigBoolean("精灵高亮（IAF）", false, "");
+    public static final ConfigBoolean BossGlow = new ConfigBoolean("boss高亮", false, "");
+    public static final ConfigBoolean BlightGlow = new ConfigBoolean("紫火怪高亮", false, "SimpleDifficultyReforged");
+    public static final ConfigBoolean VillagerGlow = new ConfigBoolean("村民高亮", false, "");
+    public static final ConfigBoolean VillagerPoiGlow = new ConfigBoolean("村民POI高亮", false, "POI（兴趣点）实际上就是村民工作方块的存储格式");
+    public static final ConfigBoolean ContainerGlow = new ConfigBoolean("容器高亮", false, "客户端透视高亮特定容器，只能透视容器，不能透视方块");
+    public static final ConfigBoolean ContainerGlowSkipOpened = new ConfigBoolean("容器高亮取消已开", false, "");
+    public static final ConfigInteger ContainerGlowDistance = new ConfigInteger(
+            "容器高亮距离", 64, 16, 256, "");
+    public static final ConfigInteger ContainerGlowTransparency = new ConfigInteger(
+            "容器高亮透明度", 100, 0, 100, "");
+    public static final ConfigBoolean WitherSpawnerGlow = new ConfigBoolean("凋零刷怪笼警告", false, "");
+    public static final ConfigBoolean GorgonSpawnerGlow = new ConfigBoolean("蛇发女妖刷怪笼警告", false, "");
+    public static final ConfigBoolean ElderGuardianSpawnerGlow = new ConfigBoolean("远古守卫者刷怪笼警告", false, "");
+
 
     public static final ConfigBoolean DamageDisplayHurt = new ConfigBoolean("伤害调试：受击",false,
             "原始伤害：LivingHurtEvent/HIGHEST\n结算伤害：FirstAidLivingDamageEvent/LOWEST（特化兼容医疗护理）");
@@ -49,10 +75,25 @@ public final class BCConfig {
             );
 
     public static final List<IConfigBase> LISTS =
-            List.of(ReforgeQualityWhitelist);
+            List.of(
+                    ReforgeQualityWhitelist,
+                    EntityGlowList,
+                    VillagerGlowList,
+                    ContainerGlowList);
+
+    public static final List<IConfigBase> GLOW = List.of(
+            EntityGlow, DragonGlow, PixieGlow, BossGlow, BlightGlow, VillagerGlow, VillagerPoiGlow,
+            ContainerGlow, ContainerGlowSkipOpened,
+            ContainerGlowDistance, ContainerGlowTransparency,
+            WitherSpawnerGlow, GorgonSpawnerGlow, ElderGuardianSpawnerGlow
+    );
 
     public static final List<ConfigHotkey> HOTKEYS =
-            List.of(OPEN_WINDOW);
+            List.of(
+                    OPEN_WINDOW,
+                    TOGGLE_ENTITY_GLOW,
+                    TOGGLE_CONTAINER_GLOW
+            );
 
     public static final List<IConfigBase> MISC =
             List.of();

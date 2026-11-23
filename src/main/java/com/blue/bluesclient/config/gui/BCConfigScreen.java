@@ -17,6 +17,7 @@ public final class BCConfigScreen extends GuiConfigsBase {
         FEATURES("功能"),
         LISTS("列表"),
         HOTKEYS("快捷键"),
+        GLOW("高亮"),
         MISC("杂项"),
         DEBUG("调试");
 
@@ -57,6 +58,7 @@ public final class BCConfigScreen extends GuiConfigsBase {
             case FEATURES -> BCConfig.FEATURES;
             case LISTS -> BCConfig.LISTS;
             case HOTKEYS -> BCConfig.HOTKEYS;
+            case GLOW -> BCConfig.GLOW;
             case MISC -> BCConfig.MISC;
             case DEBUG -> BCConfig.DEBUG;
         };

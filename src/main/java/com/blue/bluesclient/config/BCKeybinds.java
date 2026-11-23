@@ -19,6 +19,16 @@ public final class BCKeybinds implements IKeybindProvider {
             mc.setScreen(new BCConfigScreen(mc.currentScreen));
             return true;
         });
+        BCConfig.TOGGLE_ENTITY_GLOW.getKeybind().setCallback((action, keybind) -> {
+            BCConfig.EntityGlow.toggleBooleanValue();
+            BCConfigHandler.INSTANCE.save();
+            return true;
+        });
+        BCConfig.TOGGLE_CONTAINER_GLOW.getKeybind().setCallback((action, keybind) -> {
+            BCConfig.ContainerGlow.toggleBooleanValue();
+            BCConfigHandler.INSTANCE.save();
+            return true;
+        });
 
         InputEventHandler.getKeybindManager().registerKeybindProvider(INSTANCE);
     }
@@ -26,10 +36,12 @@ public final class BCKeybinds implements IKeybindProvider {
     @Override
     public void addKeysToMap(IKeybindManager manager) {
         manager.addKeybindToMap(BCConfig.OPEN_WINDOW.getKeybind());
+        manager.addKeybindToMap(BCConfig.TOGGLE_ENTITY_GLOW.getKeybind());
+        manager.addKeybindToMap(BCConfig.TOGGLE_CONTAINER_GLOW.getKeybind());
     }
 
     @Override
     public void addHotkeys(IKeybindManager manager) {
-        manager.addHotkeysForCategory("BluesClient", "热键", List.of(BCConfig.OPEN_WINDOW));
+        manager.addHotkeysForCategory("BluesClient", "热键", BCConfig.HOTKEYS);
     }
 }

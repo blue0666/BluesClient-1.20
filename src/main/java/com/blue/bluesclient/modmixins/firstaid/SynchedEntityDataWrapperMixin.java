@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SynchedEntityDataWrapperMixin {
     @Shadow @Final private PlayerEntity player;
 
-    @Inject(method = "set", at = @At("HEAD"), remap = false)
+    @Inject(method = "set", at = @At("HEAD"), remap = true, require = 1)
     private <T> void bluesclient$watchSetHealth(TrackedData<T> key, T value, CallbackInfo ci) {
         if (key == LivingEntityHealthAccessor.bluesclient$getHealthData() && value instanceof Float health && player != null) {
             IncomingDamageDisplayHandler.onSetHealth(player, health);

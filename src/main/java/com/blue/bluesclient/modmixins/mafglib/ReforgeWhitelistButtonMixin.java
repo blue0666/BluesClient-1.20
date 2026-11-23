@@ -2,7 +2,9 @@ package com.blue.bluesclient.modmixins.mafglib;
 
 import com.blue.bluesclient.config.BCConfig;
 import com.blue.bluesclient.feat.autoreforge.gui.ReforgeWhitelistScreen;
+import com.blue.bluesclient.feat.entityglow.gui.VillagerGlowScreen;
 import fi.dy.masa.malilib.config.IConfigStringList;
+import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ConfigButtonStringList;
 import fi.dy.masa.malilib.util.StringUtils;
@@ -27,6 +29,13 @@ public abstract class ReforgeWhitelistButtonMixin {
     @Inject(method = "onMouseClickedImpl", at = @At("HEAD"), cancellable = true, remap = false)
     private void bluesclient$openWhitelist(int mouseX, int mouseY, int mouseButton,
                                             CallbackInfoReturnable<Boolean> cir) {
+        if (config == BCConfig.VillagerGlowList) {
+            MinecraftClient client = MinecraftClient.getInstance();
+            client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            client.setScreen(new VillagerGlowScreen(client.currentScreen));
+            cir.setReturnValue(true);
+            return;
+        }
         if (config != BCConfig.ReforgeQualityWhitelist) return;
         MinecraftClient client = MinecraftClient.getInstance();
         client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.0F));
@@ -35,28 +44,10 @@ public abstract class ReforgeWhitelistButtonMixin {
     }
 
     @Inject(method = "updateDisplayString", at = @At("TAIL"), remap = false)
-    private void bluesclient$showSelectedNames(CallbackInfo ci) {
-        if (config != BCConfig.ReforgeQualityWhitelist) return;
-        ButtonBase button = (ButtonBase) (Object) this;
-        List<String> names = config.getStrings().stream()
-                .map(I18n::translate)
-                .map(name -> name.replaceAll("§[0-9a-fk-or]", ""))
-                .toList();
-        String label = "无";
-        if (!names.isEmpty()) {
-            StringBuilder summary = new StringBuilder();
-            int shown = 0;
-            for (String name : names) {
-                if (shown == 3) break;
-                String candidate = summary.isEmpty() ? name : summary + ";" + name;
-                String suffix = shown + 1 < names.size() ? "..." : "";
-                if (StringUtils.getStringWidth(candidate + suffix) > button.getWidth() - 10) break;
-                summary = new StringBuilder(candidate);
-                shown++;
-            }
-            label = summary.isEmpty() ? names.get(0) : summary.toString();
-            if (shown < names.size()) label += "...";
-        }
-        button.setDisplayString(label);
+    private void bluesclient$villagerSummary(CallbackInfo ci) {
+        if (config != BCConfig.VillagerGlowList) return;
+        long selected = config.getStrings().stream().filter(row -> row.contains(":true:")).count();
+        ((ButtonBase) (Object) this).setDisplayString(selected == 0 ? "无" : selected + " 个职业");
     }
+
 }

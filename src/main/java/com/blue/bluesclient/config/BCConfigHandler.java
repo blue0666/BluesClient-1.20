@@ -21,6 +21,7 @@ public final class BCConfigHandler implements IConfigHandler {
         if (element == null || !element.isJsonObject()) return;
         JsonObject root = element.getAsJsonObject();
         ConfigUtils.readConfigBase(root, "features", BCConfig.FEATURES);
+        ConfigUtils.readConfigBase(root, "glow", BCConfig.GLOW);
         ConfigUtils.readConfigBase(root, "lists", BCConfig.LISTS);
         ConfigUtils.readConfigBase(root, "misc", BCConfig.MISC);
         ConfigUtils.readConfigBase(root, "debug", BCConfig.DEBUG);
@@ -31,6 +32,7 @@ public final class BCConfigHandler implements IConfigHandler {
     public void save() {
         JsonObject root = new JsonObject();
         ConfigUtils.writeConfigBase(root, "features", BCConfig.FEATURES);
+        ConfigUtils.writeConfigBase(root, "glow", BCConfig.GLOW);
         ConfigUtils.writeConfigBase(root, "lists", BCConfig.LISTS);
         ConfigUtils.writeConfigBase(root, "misc", BCConfig.MISC);
         ConfigUtils.writeConfigBase(root, "debug", BCConfig.DEBUG);

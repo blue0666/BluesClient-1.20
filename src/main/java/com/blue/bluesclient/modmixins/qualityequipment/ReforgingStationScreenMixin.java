@@ -23,7 +23,7 @@ public abstract class ReforgingStationScreenMixin extends HandledScreen<Reforgin
         super(handler, inventory, title);
     }
 
-    @Inject(method = "init", at = @At("TAIL"), remap = false)
+    @Inject(method = "init", at = @At("TAIL"), remap = true, require = 1)
     private void bluesclient$addAutoButton(CallbackInfo ci) {
         if (!BCConfig.AutoReforge.getBooleanValue()) return;
         if (bluesclient$controller == null) bluesclient$controller = new AutoReforgeController(handler);
@@ -34,7 +34,7 @@ public abstract class ReforgingStationScreenMixin extends HandledScreen<Reforgin
         addDrawableChild(bluesclient$autoButton);
     }
 
-    @Inject(method = "handledScreenTick", at = @At("TAIL"), remap = false)
+    @Inject(method = "handledScreenTick", at = @At("TAIL"), remap = true)
     private void bluesclient$tickAutoReforge(CallbackInfo ci) {
         if (bluesclient$controller == null || bluesclient$autoButton == null) return;
         if (!BCConfig.AutoReforge.getBooleanValue()) bluesclient$controller.stop();

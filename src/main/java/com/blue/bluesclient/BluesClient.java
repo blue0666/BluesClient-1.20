@@ -32,6 +32,7 @@ public class BluesClient {
         ForgePlatformUtils.getInstance().registerModConfigScreen("bluesclient", BCConfigScreen::new);
 
         // This is our mod's event bus, used for things like registry or lifecycle events
+        @SuppressWarnings("removal")
         IEventBus MOD_BUS = FMLJavaModLoadingContext.get().getModEventBus();
 
         // This listener is fired on both client and server during setup.

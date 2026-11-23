@@ -74,9 +74,11 @@ dependencies {
 
     modCompileOnly files("libs/jlme-1.20.1forge-ver1.9a-all.jar")
     modCompileOnly files("libs/pml-1.0.5b-all.jar")
-
+    modCompileOnly files("libs/simple_difficulty-1.1.0a-all.jar")
     modRuntimeOnly files("libs/jlme-1.20.1forge-ver1.9a-all.jar")
     modRuntimeOnly files("libs/pml-1.0.5b-all.jar")
+    modRuntimeOnly files("libs/simple_difficulty-1.1.0a-all.jar")
+
     modRuntimeOnly "io.github.llamalad7:mixinextras-forge:0.4.1"
     forgeRuntimeLibrary "io.github.llamalad7:mixinextras-common:0.4.1"
     // choose what mappings you want to use here

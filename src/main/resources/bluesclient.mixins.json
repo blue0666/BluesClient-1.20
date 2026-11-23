@@ -7,7 +7,10 @@
     "forge.ForgeHooksOutgoingDamageMixin"
   ],
   "client": [
-    "tooltip.TooltipPositionMixin"
+    "tooltip.TooltipPositionMixin",
+    "entityglow.EntityGlowMixin",
+    "entityglow.VillagerGlowColorMixin",
+    "entityglow.WorldRendererModelOutlineMixin"
   ],
   "injectors": {
     "defaultRequire": 1
