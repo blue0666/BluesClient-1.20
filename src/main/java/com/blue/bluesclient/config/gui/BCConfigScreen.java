@@ -16,7 +16,7 @@ public final class BCConfigScreen extends GuiConfigsBase {
     private enum Tab {
         FEATURES("功能"),
         LISTS("列表"),
-        HOTKEYS("快捷键"),
+        HOTKEYS("热键"),
         GLOW("高亮"),
         MISC("杂项"),
         DEBUG("调试");

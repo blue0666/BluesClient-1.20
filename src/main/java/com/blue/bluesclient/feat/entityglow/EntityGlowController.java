@@ -2,6 +2,7 @@ package com.blue.bluesclient.feat.entityglow;
 
 import com.blue.bluesclient.config.BCConfig;
 import com.kettle.simpledifficultyreforged.network.BlightCapability;
+import com.lycanitesmobs.core.entity.base.BaseCreatureEntity;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -29,6 +30,7 @@ public final class EntityGlowController {
         register(BCConfig.DragonGlow, EntityGlowController::isDragon);
         register(BCConfig.PixieGlow, entity -> hasType(entity, "iceandfire:pixie"));
         register(BCConfig.BossGlow, EntityGlowController::isBoss);
+        register(BCConfig.BossGlow, "lycanitesmobs", EntityGlowController::isLycanitesBoss);
         register(BCConfig.BlightGlow, "simple_difficulty", EntityGlowController::isBlight);
         ENTRIES.add(entity -> entity instanceof VillagerEntity villager
                 && VillagerGlowSettings.shouldGlow(villager));
@@ -51,14 +53,19 @@ public final class EntityGlowController {
     }
 
     private static boolean isDragon(Entity entity) {
-        return hasType(entity, "iceandfire:firedragon")
-                || hasType(entity, "iceandfire:icedragon")
-                || hasType(entity, "iceandfire:lightningdragon");
+        return hasType(entity, "iceandfire:fire_dragon")
+                || hasType(entity, "iceandfire:ice_dragon")
+                || hasType(entity, "iceandfire:lightning_dragon");
     }
 
     private static boolean isBoss(Entity entity) {
         return entity instanceof EnderDragonEntity || entity instanceof WitherEntity
                 || entity.getType().isIn(BOSSES);
+    }
+
+    private static boolean isLycanitesBoss(Entity entity) {
+        return entity instanceof BaseCreatureEntity creature
+                && (creature.isBoss() || creature.isRareVariant());
     }
 
     private static boolean isBlight(Entity entity) {

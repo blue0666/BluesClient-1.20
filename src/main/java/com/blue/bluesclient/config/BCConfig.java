@@ -45,25 +45,28 @@ public final class BCConfig {
             "实体高亮", false, "客户端透视高亮实体");
     public static final ConfigBoolean DragonGlow = new ConfigBoolean("龙高亮（IAF）", false, "");
     public static final ConfigBoolean PixieGlow = new ConfigBoolean("精灵高亮（IAF）", false, "");
-    public static final ConfigBoolean BossGlow = new ConfigBoolean("boss高亮", false, "");
+    public static final ConfigBoolean BossGlow = new ConfigBoolean("boss高亮", false, "恐怖生物高亮不兼容光影，原因未知");
     public static final ConfigBoolean BlightGlow = new ConfigBoolean("紫火怪高亮", false, "SimpleDifficultyReforged");
     public static final ConfigBoolean VillagerGlow = new ConfigBoolean("村民高亮", false, "");
     public static final ConfigBoolean VillagerPoiGlow = new ConfigBoolean("村民POI高亮", false, "POI（兴趣点）实际上就是村民工作方块的存储格式");
     public static final ConfigBoolean ContainerGlow = new ConfigBoolean("容器高亮", false, "客户端透视高亮特定容器，只能透视容器，不能透视方块");
-    public static final ConfigBoolean ContainerGlowSkipOpened = new ConfigBoolean("容器高亮取消已开", false, "");
+    public static final ConfigBoolean ContainerGlowSkipOpened = new ConfigBoolean("容器高亮取消已开", false, "已经打开过的容器就自动取消高亮");
     public static final ConfigInteger ContainerGlowDistance = new ConfigInteger(
             "容器高亮距离", 64, 16, 256, "");
-    public static final ConfigInteger ContainerGlowTransparency = new ConfigInteger(
-            "容器高亮透明度", 100, 0, 100, "");
     public static final ConfigBoolean WitherSpawnerGlow = new ConfigBoolean("凋零刷怪笼警告", false, "");
     public static final ConfigBoolean GorgonSpawnerGlow = new ConfigBoolean("蛇发女妖刷怪笼警告", false, "");
     public static final ConfigBoolean ElderGuardianSpawnerGlow = new ConfigBoolean("远古守卫者刷怪笼警告", false, "");
 
+    public static final ConfigBoolean DisableReducedDebugInfo =
+            new ConfigBoolean("禁用简化调试信息", false, "禁用简化F3坐标，碰撞箱，区块边界查看等");
+    public static final ConfigBoolean RuneFunction =
+            new ConfigBoolean("符文功能", false, "");
 
     public static final ConfigBoolean DamageDisplayHurt = new ConfigBoolean("伤害调试：受击",false,
             "原始伤害：LivingHurtEvent/HIGHEST\n结算伤害：FirstAidLivingDamageEvent/LOWEST（特化兼容医疗护理）");
     public static final ConfigBoolean DamageDisplayAttack = new ConfigBoolean("伤害调试：攻击",false,
             "原始伤害：LivingHurtEvent进入管线前\n结算伤害：LivingDamageEvent管线结束后");
+
 
     public static final List<IConfigBase> FEATURES =
             List.of(
@@ -84,7 +87,7 @@ public final class BCConfig {
     public static final List<IConfigBase> GLOW = List.of(
             EntityGlow, DragonGlow, PixieGlow, BossGlow, BlightGlow, VillagerGlow, VillagerPoiGlow,
             ContainerGlow, ContainerGlowSkipOpened,
-            ContainerGlowDistance, ContainerGlowTransparency,
+            ContainerGlowDistance,
             WitherSpawnerGlow, GorgonSpawnerGlow, ElderGuardianSpawnerGlow
     );
 
@@ -96,7 +99,7 @@ public final class BCConfig {
             );
 
     public static final List<IConfigBase> MISC =
-            List.of();
+            List.of(DisableReducedDebugInfo, RuneFunction);
 
     public static final List<IConfigBase> DEBUG =
             List.of(

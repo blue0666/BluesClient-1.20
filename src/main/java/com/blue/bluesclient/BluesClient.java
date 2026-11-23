@@ -3,6 +3,7 @@ package com.blue.bluesclient;
 import com.blue.bluesclient.config.BCKeybinds;
 import com.blue.bluesclient.config.BCConfigHandler;
 import com.blue.bluesclient.config.gui.BCConfigScreen;
+import com.blue.bluesclient.feat.debug.SimpleDifficultyDebugHandler;
 import fi.dy.masa.malilib.config.ConfigManager;
 import org.thinkingstudio.mafglib.util.ForgePlatformUtils;
 import com.blue.bluesclient.feat.tooltip.MoreToolTips;
@@ -15,6 +16,7 @@ import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -63,6 +65,9 @@ public class BluesClient {
             ConfigManager.getInstance().registerConfigHandler("bluesclient", BCConfigHandler.INSTANCE);
             BCConfigHandler.INSTANCE.load();
             BCKeybinds.init();
+            if (ModList.get().isLoaded("simple_difficulty")) {
+                MinecraftForge.EVENT_BUS.register(SimpleDifficultyDebugHandler.class);
+            }
         });
     }
 

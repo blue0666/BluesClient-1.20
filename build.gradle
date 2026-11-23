@@ -68,9 +68,18 @@ dependencies {
     modCompileOnly "curse.maven:first-aid-276837:5531834"
     modRuntimeOnly "curse.maven:first-aid-276837:5531834"
 
+    modCompileOnly "curse.maven:lycanites-mobs-224770:9363170"
+    modRuntimeOnly "curse.maven:lycanites-mobs-224770:9363170"
+
+    modCompileOnly "curse.maven:xenon-564239:5752040"
+    modRuntimeOnly "curse.maven:xenon-564239:5752040"
+
     modRuntimeOnly "dev.architectury:architectury-forge:9.2.14"
     modCompileOnly "curse.maven:locks-reborn-1509054:8886144"
     modRuntimeOnly "curse.maven:locks-reborn-1509054:8886144"
+
+    modCompileOnly files("libs/ForgottenItems-1.20.1-1.0.jar")
+    modRuntimeOnly files("libs/ForgottenItems-1.20.1-1.0.jar")
 
     modCompileOnly files("libs/jlme-1.20.1forge-ver1.9a-all.jar")
     modCompileOnly files("libs/pml-1.0.5b-all.jar")

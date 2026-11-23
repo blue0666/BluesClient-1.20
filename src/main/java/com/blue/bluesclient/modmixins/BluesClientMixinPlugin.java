@@ -26,6 +26,12 @@ public final class BluesClientMixinPlugin implements IMixinConfigPlugin {
         if (DEV_MIXIN.equals(mixinClassName)) {
             return !FMLLoader.isProduction();
         }
+        if (mixinClassName.startsWith("com.blue.bluesclient.modmixins.xenon.")) {
+            return FMLLoader.getLoadingModList().getModFileById("xenon") != null;
+        }
+        if (mixinClassName.startsWith("com.blue.bluesclient.modmixins.forgottenitems.")) {
+            return FMLLoader.getLoadingModList().getModFileById("forgottenitems") != null;
+        }
         return true;
     }
 

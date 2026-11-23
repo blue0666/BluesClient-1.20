@@ -5,6 +5,10 @@
   "package": "com.blue.bluesclient.modmixins",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "xenon.XenonEntityDistanceMixin",
+    "xenon.XenonEntityOcclusionMixin",
+    "xenon.XenonBlockEntityDistanceMixin",
+    "forgottenitems.CraftingRuneTooltipMixin",
     "locks.LockPickingScreenMixin",
     "locks.LockPickingMenuMixin",
     "tooltipoverhaul.TooltipRendererMixin",

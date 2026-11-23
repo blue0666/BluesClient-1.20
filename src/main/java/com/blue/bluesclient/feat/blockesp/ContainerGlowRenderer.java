@@ -144,7 +144,7 @@ public final class ContainerGlowRenderer {
             WorldRenderer.drawBox(geometry, vertices,
                     box.offset(-camera.x, -camera.y, -camera.z),
                     color.red(), color.green(), color.blue(),
-                    BCConfig.ContainerGlowTransparency.getIntegerValue() / 100.0F);
+                    1.0F);
         }
         BufferRenderer.drawWithGlobalProgram(vertices.end());
         RenderSystem.lineWidth(1.0F);
@@ -158,6 +158,12 @@ public final class ContainerGlowRenderer {
 
     public static boolean hasModelOutlines() {
         return modelOutlinesSubmitted;
+    }
+
+    public static boolean isMarkedWithinDistance(BlockEntity blockEntity, Vec3d camera) {
+        int range = BCConfig.ContainerGlowDistance.getIntegerValue();
+        if (Vec3d.ofCenter(blockEntity.getPos()).squaredDistanceTo(camera) > (double) range * range) return false;
+        return MARKS.stream().anyMatch(mark -> mark.blockEntity() && mark.pos().equals(blockEntity.getPos()));
     }
 
     private static boolean canRenderModel(Mark mark, MinecraftClient client) {
@@ -181,10 +187,9 @@ public final class ContainerGlowRenderer {
         for (Mark mark : MARKS) {
             if (!canRenderModel(mark, client)) continue;
             BlockState state = client.world.getBlockState(mark.pos());
-            int alpha = BCConfig.ContainerGlowTransparency.getIntegerValue() * 255 / 100;
             outline.setColor((int) (mark.color().red() * 255),
                     (int) (mark.color().green() * 255),
-                    (int) (mark.color().blue() * 255), alpha);
+                    (int) (mark.color().blue() * 255), 255);
             matrices.push();
             matrices.translate(mark.pos().getX() - camera.x,
                     mark.pos().getY() - camera.y, mark.pos().getZ() - camera.z);
