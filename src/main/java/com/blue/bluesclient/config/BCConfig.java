@@ -15,7 +15,7 @@ public final class BCConfig {
     private BCConfig() {
     }
 
-    public static final ConfigBoolean AutoUnlock = new ConfigBoolean("超级自动开锁", false, "直接计算出锁的正确密码并瞬间打开");
+    public static final ConfigBoolean AutoUnlock = new ConfigBoolean("自动开锁", false, "直接计算出锁的正确密码并瞬间打开");
     public static final ConfigBoolean MoreToolTips = new ConfigBoolean("额外物品信息",true,"鼠标对准物品按下shift看到铁砧惩罚次数，冲突附魔等信息");
     public static final ConfigBoolean ToolTipScroller = new ConfigBoolean("物品信息滚动",true,"鼠标对准物品按下shift+滚轮上下拖动物品信息");
     public static final ConfigBoolean AutoReforge = new ConfigBoolean("自动重铸", false, "颜色与类别是取或关系");
@@ -47,6 +47,7 @@ public final class BCConfig {
     public static final ConfigBoolean PixieGlow = new ConfigBoolean("精灵高亮（IAF）", false, "");
     public static final ConfigBoolean BossGlow = new ConfigBoolean("boss高亮", false, "恐怖生物高亮不兼容光影，原因未知");
     public static final ConfigBoolean BlightGlow = new ConfigBoolean("紫火怪高亮", false, "SimpleDifficultyReforged");
+    public static final ConfigBoolean GoldenBookwyrmGlow = new ConfigBoolean ("金书卷龙高亮" , false, "");
     public static final ConfigBoolean VillagerGlow = new ConfigBoolean("村民高亮", false, "");
     public static final ConfigBoolean VillagerPoiGlow = new ConfigBoolean("村民POI高亮", false, "POI（兴趣点）实际上就是村民工作方块的存储格式");
     public static final ConfigBoolean ContainerGlow = new ConfigBoolean("容器高亮", false, "客户端透视高亮特定容器，只能透视容器，不能透视方块");
@@ -85,7 +86,7 @@ public final class BCConfig {
                     ContainerGlowList);
 
     public static final List<IConfigBase> GLOW = List.of(
-            EntityGlow, DragonGlow, PixieGlow, BossGlow, BlightGlow, VillagerGlow, VillagerPoiGlow,
+            EntityGlow, DragonGlow, PixieGlow, BossGlow, BlightGlow, GoldenBookwyrmGlow, VillagerGlow, VillagerPoiGlow,
             ContainerGlow, ContainerGlowSkipOpened,
             ContainerGlowDistance,
             WitherSpawnerGlow, GorgonSpawnerGlow, ElderGuardianSpawnerGlow

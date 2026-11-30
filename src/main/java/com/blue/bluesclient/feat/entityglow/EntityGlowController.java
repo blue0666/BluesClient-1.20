@@ -4,6 +4,7 @@ import com.blue.bluesclient.config.BCConfig;
 import com.kettle.simpledifficultyreforged.network.BlightCapability;
 import com.lycanitesmobs.core.entity.base.BaseCreatureEntity;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
+import lykrast.defiledlands.common.entity.passive.BookWyrmEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -32,6 +33,8 @@ public final class EntityGlowController {
         register(BCConfig.BossGlow, EntityGlowController::isBoss);
         register(BCConfig.BossGlow, "lycanitesmobs", EntityGlowController::isLycanitesBoss);
         register(BCConfig.BlightGlow, "simple_difficulty", EntityGlowController::isBlight);
+        register(BCConfig.GoldenBookwyrmGlow, "defiledlands",
+                entity -> entity instanceof BookWyrmEntity wyrm && wyrm.isGolden());
         ENTRIES.add(entity -> entity instanceof VillagerEntity villager
                 && VillagerGlowSettings.shouldGlow(villager));
         register(BCConfig.EntityGlow, EntityGlowController::isInList);

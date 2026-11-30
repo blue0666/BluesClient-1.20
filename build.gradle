@@ -74,6 +74,13 @@ dependencies {
     modCompileOnly "curse.maven:xenon-564239:5752040"
     modRuntimeOnly "curse.maven:xenon-564239:5752040"
 
+    modCompileOnly "curse.maven:defiled-lands-reforged-1490680:8886054"
+    modRuntimeOnly "curse.maven:defiled-lands-reforged-1490680:8886054"
+    modCompileOnly files("libs/TerraBlender-forge-1.20.1-3.0.1.10.jar")
+    modRuntimeOnly files("libs/TerraBlender-forge-1.20.1-3.0.1.10.jar")
+    modCompileOnly files("libs/curios-forge-5.14.1+1.20.1.jar")
+    modRuntimeOnly files("libs/curios-forge-5.14.1+1.20.1.jar")
+
     modRuntimeOnly "dev.architectury:architectury-forge:9.2.14"
     modCompileOnly "curse.maven:locks-reborn-1509054:8886144"
     modRuntimeOnly "curse.maven:locks-reborn-1509054:8886144"

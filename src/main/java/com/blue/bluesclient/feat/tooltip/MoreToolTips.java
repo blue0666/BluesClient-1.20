@@ -42,8 +42,18 @@ public final class MoreToolTips {
 
         if (!stack.isOf(Items.ENCHANTED_BOOK)) return;
 
-        Map<Enchantment, Integer> enchantments =
-                EnchantmentHelper.get(stack);
+        Map<Enchantment, Integer> enchantments = EnchantmentHelper.get(stack);
+
+        int cost = 0;
+        for (Map.Entry<Enchantment, Integer> entry : enchantments.entrySet()) {
+            int costPerLevel = switch (entry.getKey().getRarity()) {
+                case COMMON, UNCOMMON -> 1;
+                case RARE -> 2;
+                case VERY_RARE -> 4;
+            };
+            cost += costPerLevel * entry.getValue();
+        }
+        event.getToolTip().add(Text.literal("附魔成本: " + cost + "级"));
 
         if (enchantments.size() != 1) return;
 

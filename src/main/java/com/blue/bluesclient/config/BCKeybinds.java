@@ -4,6 +4,7 @@ import com.blue.bluesclient.config.gui.BCConfigScreen;
 import fi.dy.masa.malilib.event.InputEventHandler;
 import fi.dy.masa.malilib.hotkeys.IKeybindManager;
 import fi.dy.masa.malilib.hotkeys.IKeybindProvider;
+import fi.dy.masa.malilib.util.InfoUtils;
 import net.minecraft.client.MinecraftClient;
 
 import java.util.List;
@@ -21,11 +22,15 @@ public final class BCKeybinds implements IKeybindProvider {
         });
         BCConfig.TOGGLE_ENTITY_GLOW.getKeybind().setCallback((action, keybind) -> {
             BCConfig.EntityGlow.toggleBooleanValue();
+            InfoUtils.printBooleanConfigToggleMessage(
+                    BCConfig.EntityGlow.getName(), BCConfig.EntityGlow.getBooleanValue());
             BCConfigHandler.INSTANCE.save();
             return true;
         });
         BCConfig.TOGGLE_CONTAINER_GLOW.getKeybind().setCallback((action, keybind) -> {
             BCConfig.ContainerGlow.toggleBooleanValue();
+            InfoUtils.printBooleanConfigToggleMessage(
+                    BCConfig.ContainerGlow.getName(), BCConfig.ContainerGlow.getBooleanValue());
             BCConfigHandler.INSTANCE.save();
             return true;
         });
