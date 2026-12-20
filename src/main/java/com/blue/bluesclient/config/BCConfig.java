@@ -67,13 +67,12 @@ public final class BCConfig {
     public static final ConfigBoolean DisableReducedDebugInfo = new ConfigBoolean("禁用简化调试信息", false, "禁用简化F3坐标，碰撞箱，区块边界查看等");
     public static final ConfigBoolean RuneFunction = new ConfigBoolean("符文功能", false, "Forgotten Items");
     public static final ConfigBoolean NoGore = new ConfigBoolean("禁用受击血液效果", false, "Extra Gore");
-    public static final ConfigBoolean NoBurntBasic = new ConfigBoolean(Formatting.GOLD + "禁用燃烧扩散" + Formatting.RESET, false, "Burnt Basic野火Mod乱烧对帧数有灾难性影响，直接禁用");
+    public static final ConfigBoolean NoBurntBasic = new ConfigBoolean(Formatting.GOLD + "禁用燃烧扩散" + Formatting.RESET, false, "野火Mod对帧数有灾难性影响，直接禁用\n§e仅单人游戏中生效§r");
 
-    public static final ConfigBoolean DamageDisplayHurt = new ConfigBoolean("伤害调试：受击", false,
-            "原始伤害：LivingHurtEvent/HIGHEST\n结算伤害：FirstAidLivingDamageEvent/LOWEST（特化兼容医疗护理）");
-    public static final ConfigBoolean DamageDisplayAttack = new ConfigBoolean("伤害调试：攻击", false,
-            "原始伤害：LivingHurtEvent进入管线前\n结算伤害：LivingDamageEvent管线结束后");
-
+    public static final ConfigBoolean DamageDisplayHurt = new ConfigBoolean(Formatting.GOLD + "伤害调试：受击" + Formatting.RESET, false,
+            "原始伤害：LivingHurtEvent/HIGHEST\n结算伤害：FirstAidLivingDamageEvent/LOWEST（特化兼容医疗护理）\n§e仅单人游戏中生效§r");
+    public static final ConfigBoolean DamageDisplayAttack = new ConfigBoolean(Formatting.GOLD + "伤害调试：攻击" + Formatting.RESET, false,
+            "原始伤害：LivingHurtEvent进入管线前\n结算伤害：LivingDamageEvent管线结束后\n§e仅单人游戏中生效§r");
 
     public static final List<IConfigBase> FEATURES =
             List.of(
