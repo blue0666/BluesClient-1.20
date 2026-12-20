@@ -76,6 +76,20 @@ dependencies {
 
     modCompileOnly "curse.maven:defiled-lands-reforged-1490680:8886054"
     modRuntimeOnly "curse.maven:defiled-lands-reforged-1490680:8886054"
+
+    modCompileOnly "curse.maven:itemphysic-258587:8974835"
+    modRuntimeOnly "curse.maven:itemphysic-258587:8974835"
+    modCompileOnly "curse.maven:creativecore-257814:9542632"
+    modRuntimeOnly "curse.maven:creativecore-257814:9542632"
+
+    modCompileOnly "curse.maven:extra-gore-937006:5398532"
+    modRuntimeOnly "curse.maven:extra-gore-937006:5398532"
+
+    modCompileOnly "curse.maven:burnt-basic-1001031:9757147"
+    modRuntimeOnly "curse.maven:burnt-basic-1001031:9757147"
+    modCompileOnly "curse.maven:cloth-config-348521:10271108"
+    modRuntimeOnly "curse.maven:cloth-config-348521:10271108"
+
     modCompileOnly files("libs/TerraBlender-forge-1.20.1-3.0.1.10.jar")
     modRuntimeOnly files("libs/TerraBlender-forge-1.20.1-3.0.1.10.jar")
     modCompileOnly files("libs/curios-forge-5.14.1+1.20.1.jar")

@@ -7,12 +7,14 @@
     "forge.ForgeHooksOutgoingDamageMixin"
   ],
   "client": [
+    "breakingcooldown.ClientPlayerInteractionManagerMixin",
     "blockesp.BlockEntityRenderDistanceMixin",
     "debug.MinecraftClientReducedDebugMixin",
     "tooltip.TooltipPositionMixin",
     "entityglow.EntityGlowMixin",
     "entityglow.VillagerGlowColorMixin",
-    "entityglow.WorldRendererModelOutlineMixin"
+    "entityglow.WorldRendererModelOutlineMixin",
+    "entityglow.fix.PostEffectPassMixin"
   ],
   "injectors": {
     "defaultRequire": 1

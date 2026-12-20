@@ -3,8 +3,11 @@ package com.blue.bluesclient;
 import com.blue.bluesclient.config.BCKeybinds;
 import com.blue.bluesclient.config.BCConfigHandler;
 import com.blue.bluesclient.config.gui.BCConfigScreen;
+import com.blue.bluesclient.feat.autopickup.AutoPickUp;
+import com.blue.bluesclient.feat.burnt.BurntProtectionHandler;
 import com.blue.bluesclient.feat.debug.SimpleDifficultyDebugHandler;
 import fi.dy.masa.malilib.config.ConfigManager;
+import fi.dy.masa.malilib.event.TickHandler;
 import org.thinkingstudio.mafglib.util.ForgePlatformUtils;
 import com.blue.bluesclient.feat.tooltip.MoreToolTips;
 import com.blue.bluesclient.feat.tooltip.TooltipScrollerHandler;
@@ -65,8 +68,14 @@ public class BluesClient {
             ConfigManager.getInstance().registerConfigHandler("bluesclient", BCConfigHandler.INSTANCE);
             BCConfigHandler.INSTANCE.load();
             BCKeybinds.init();
+            if (ModList.get().isLoaded("itemphysic")) {
+                TickHandler.getInstance().registerClientTickHandler(AutoPickUp::onTick);
+            }
             if (ModList.get().isLoaded("simple_difficulty")) {
                 MinecraftForge.EVENT_BUS.register(SimpleDifficultyDebugHandler.class);
+            }
+            if (ModList.get().isLoaded("burnt")) {
+                BurntProtectionHandler.register();
             }
         });
     }

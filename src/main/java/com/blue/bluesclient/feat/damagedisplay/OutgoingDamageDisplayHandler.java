@@ -62,19 +62,11 @@ public final class OutgoingDamageDisplayHandler {
         long start = START_TICKS.computeIfAbsent(target, ignored -> now);
         long tick = now - start;
 
-        String message = String.format(
-                Locale.ROOT,
-                " tick%d | 数值: %.2f | 类型: %s | 目标: %s",
-                tick,
-                amount,
-                source.getName(),
-                target.getName().getString()
-        );
-
-        Text text = Text.empty()
-                .append(Text.literal("[" + stage + "]")
-                        .formatted(Formatting.GREEN))
-                .append(Text.literal(message));
+        Text text = Text.empty().formatted(Formatting.DARK_GRAY)
+                .append(Text.literal("[" + stage + "]").formatted(Formatting.GREEN))
+                .append(" tick").append(Text.literal(Long.toString(tick)).formatted(Formatting.GRAY))
+                .append(" | 数值: ").append(Text.literal(String.format(Locale.ROOT, "%.2f", amount)).formatted(Formatting.GRAY))
+                .append(" | 类型: " + source.getName() + " | 目标: " + Formatting.strip(target.getName().getString()));
 
         attacker.sendMessage(text, false);
     }
