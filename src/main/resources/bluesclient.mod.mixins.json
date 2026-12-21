@@ -5,6 +5,7 @@
   "package": "com.blue.bluesclient.modmixins",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "kubejs.HideJEIEventJSMixin",
     "xenon.XenonEntityDistanceMixin",
     "xenon.XenonEntityOcclusionMixin",
     "xenon.XenonBlockEntityDistanceMixin",

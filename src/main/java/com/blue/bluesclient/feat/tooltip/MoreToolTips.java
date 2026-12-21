@@ -35,8 +35,7 @@ public final class MoreToolTips {
                 operations++;
             }
             event.getToolTip().add(
-                    Text.literal("铁砧惩罚:" + penalty + "级(" + operations + "次操作)")
-                            .formatted(Formatting.GRAY)
+                    Text.literal("铁砧惩罚:" + penalty + "级(" + operations + "次操作)").formatted(Formatting.GRAY)
             );
         }
 
@@ -53,7 +52,7 @@ public final class MoreToolTips {
             };
             cost += costPerLevel * entry.getValue();
         }
-        event.getToolTip().add(Text.literal("附魔成本: " + cost + "级"));
+        event.getToolTip().add(Text.literal("附魔成本: " + cost + "级").formatted(Formatting.GRAY));
 
         if (enchantments.size() != 1) return;
 
@@ -66,8 +65,7 @@ public final class MoreToolTips {
 
         if (!conflicts.isEmpty()) {
             event.getToolTip().add(
-                    Text.literal("冲突附魔:" + String.join(",", conflicts))
-                            .formatted(Formatting.GRAY)
+                    Text.literal("冲突附魔:" + String.join(",", conflicts)).formatted(Formatting.GRAY)
             );
         }
     }

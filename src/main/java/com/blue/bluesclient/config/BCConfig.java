@@ -66,6 +66,7 @@ public final class BCConfig {
 
     public static final ConfigBoolean DisableReducedDebugInfo = new ConfigBoolean("禁用简化调试信息", false, "禁用简化F3坐标，碰撞箱，区块边界查看等");
     public static final ConfigBoolean RuneFunction = new ConfigBoolean("符文功能", false, "Forgotten Items");
+    public static final ConfigBoolean JeiSearchFix = new ConfigBoolean("JEI附魔书搜索修复", true, "学识Mod没有正确的处理JEI的附魔书搜索问题");
     public static final ConfigBoolean NoGore = new ConfigBoolean("禁用受击血液效果", false, "Extra Gore");
     public static final ConfigBoolean NoBurntBasic = new ConfigBoolean(Formatting.GOLD + "禁用燃烧扩散" + Formatting.RESET, false, "野火Mod对帧数有灾难性影响，直接禁用\n§e仅单人游戏中生效§r");
 
@@ -110,6 +111,7 @@ public final class BCConfig {
             List.of(
                     DisableReducedDebugInfo,
                     RuneFunction,
+                    JeiSearchFix,
                     NoGore,
                     NoBurntBasic
             );
