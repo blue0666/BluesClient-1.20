@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "rlcombat:blunt", "required": false },
+    { "id": "rlcombat:slashing", "required": false },
+    { "id": "rlcombat:piercing", "required": false }
+  ]
+}

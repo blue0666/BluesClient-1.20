@@ -1,6 +1,7 @@
 package com.blue.bluesclient.feat.jeifix;
 
 import com.blue.bluesclient.config.BCConfig;
+import com.seniors.talents.registry.RegistryCapabilities;
 import com.seniors.talents.registry.RegistrySkills;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.runtime.IIngredientManager;
@@ -26,8 +27,14 @@ public final class EnchantedBookSearchFix {
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         MinecraftClient client = MinecraftClient.getInstance();
-        if (!BCConfig.JeiSearchFix.getBooleanValue() || client.world == null || client.player == null
-                || RegistrySkills.SCHOLAR == null || !RegistrySkills.SCHOLAR.isPresent()) {
+        if (
+                !BCConfig.JeiSearchFix.getBooleanValue() ||
+                        client.world == null ||
+                        client.player == null ||
+                        RegistrySkills.SCHOLAR == null ||
+                        !RegistrySkills.SCHOLAR.isPresent() ||
+                        !client.player.isAlive() ||
+                        !client.player.getCapability(RegistryCapabilities.APTITUDE).isPresent()) {
             lastPlayer = null;
             return;
         }

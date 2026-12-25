@@ -66,7 +66,7 @@ public final class BCConfig {
 
     public static final ConfigBoolean DisableReducedDebugInfo = new ConfigBoolean("禁用简化调试信息", false, "禁用简化F3坐标，碰撞箱，区块边界查看等");
     public static final ConfigBoolean RuneFunction = new ConfigBoolean("符文功能", false, "Forgotten Items");
-    public static final ConfigBoolean JeiSearchFix = new ConfigBoolean("JEI附魔书搜索修复", true, "学识Mod没有正确的处理JEI的附魔书搜索问题");
+    public static final ConfigBoolean JeiSearchFix = new ConfigBoolean("JEI附魔书搜索修复", true, "学识Mod没有正确的处理JEI的附魔书搜索问题\n退出重进存档方可生效");
     public static final ConfigBoolean NoGore = new ConfigBoolean("禁用受击血液效果", false, "Extra Gore");
     public static final ConfigBoolean NoBurntBasic = new ConfigBoolean(Formatting.GOLD + "禁用燃烧扩散" + Formatting.RESET, false, "野火Mod对帧数有灾难性影响，直接禁用\n§e仅单人游戏中生效§r");
 
@@ -74,6 +74,10 @@ public final class BCConfig {
             "原始伤害：LivingHurtEvent/HIGHEST\n结算伤害：FirstAidLivingDamageEvent/LOWEST（特化兼容医疗护理）\n§e仅单人游戏中生效§r");
     public static final ConfigBoolean DamageDisplayAttack = new ConfigBoolean(Formatting.GOLD + "伤害调试：攻击" + Formatting.RESET, false,
             "原始伤害：LivingHurtEvent进入管线前\n结算伤害：LivingDamageEvent管线结束后\n§e仅单人游戏中生效§r");
+    public static final ConfigBoolean DamageDisplayPipeline = new ConfigBoolean(Formatting.GOLD + "伤害调试：管线" + Formatting.RESET, false,
+            "逐步显示攻击非玩家生物时的伤害加成、减免和结算过程\n§e仅单人游戏中生效§r");
+    public static final ConfigBoolean DangerTracker = new ConfigBoolean(Formatting.GOLD + "危险伤害警报器" + Formatting.RESET, false,
+            "实时打印结算于玩家身上的超过15点的伤害警报，搬运自1.12:ViralTracker");
 
     public static final List<IConfigBase> FEATURES =
             List.of(
@@ -119,6 +123,8 @@ public final class BCConfig {
     public static final List<IConfigBase> DEBUG =
             List.of(
                     DamageDisplayHurt,
-                    DamageDisplayAttack
+                    DamageDisplayAttack,
+                    DamageDisplayPipeline,
+                    DangerTracker
             );
 }

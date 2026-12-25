@@ -31,6 +31,10 @@
     "qualityequipment.ReforgingStationScreenMixin",
     "mafglib.ReforgeWhitelistButtonMixin",
     "firstaid.SynchedEntityDataWrapperMixin",
-    "firstaid.LivingEntityHealthAccessor"
+    "firstaid.LivingEntityHealthAccessor",
+    "pml.DamageControlMixin",
+    "pml.DamageHandlerMixin",
+    "jlme.EnchantmentSourceMixin",
+    "spartanweaponry.TagCookingRecipeDevMixin"
   ]
 }

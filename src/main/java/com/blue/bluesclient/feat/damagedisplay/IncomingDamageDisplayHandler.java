@@ -22,9 +22,16 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 public final class IncomingDamageDisplayHandler {
+    private static final float DANGER_THRESHOLD = 15.0F;
+    private record RawHit(UUID player, long tick, float amount) {}
+    // First Aid 分配时沿用同一个 DamageSource，避免同一 tick 的不同攻击串值。
+    private static final Map<DamageSource, RawHit> PENDING_HITS = new WeakHashMap<>();
+
     private static float lastRawAmount;
     private static float lastPartHealth;
     private static String lastType = "unknown";
@@ -37,11 +44,16 @@ public final class IncomingDamageDisplayHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingHurt(LivingHurtEvent event) {
-        if (!(event.getEntity() instanceof PlayerEntity player) || !shouldShow(player)) return;
+        if (!(event.getEntity() instanceof PlayerEntity player) || !isTracking(player)) return;
         float amount = event.getAmount();
         if (amount <= 0) return;
 
         DamageSource source = event.getSource();
+        if (BCConfig.DangerTracker.getBooleanValue()) {
+            PENDING_HITS.put(source, new RawHit(player.getUuid(), player.getWorld().getTime(), amount));
+        }
+        if (!BCConfig.DamageDisplayHurt.getBooleanValue()) return;
+
         lastRawAmount = amount;
         lastHurtPlayer = player.getUuid();
         lastHurtTick = player.getWorld().getTime();
@@ -63,25 +75,37 @@ public final class IncomingDamageDisplayHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onFirstAidLivingDamage(FirstAidLivingDamageEvent event) {
         PlayerEntity player = event.getEntity();
-        if (!shouldShow(player)) return;
+        if (!isTracking(player)) return;
 
+        DamageSource source = event.getSource();
+        RawHit hit = PENDING_HITS.remove(source);
+        boolean debug = BCConfig.DamageDisplayHurt.getBooleanValue();
+        boolean warn = BCConfig.DangerTracker.getBooleanValue() && hit != null
+                && hit.player().equals(player.getUuid()) && hit.tick() == player.getWorld().getTime();
+        if (!debug && !warn) return;
         AbstractPlayerDamageModel before = event.getBeforeDamage();
         AbstractPlayerDamageModel after = event.getAfterDamage();
         float taken = 0;
-        List<Text> parts = new ArrayList<>();
+        List<Text> parts = debug ? new ArrayList<>() : List.of();
         for (EnumPlayerPart part : EnumPlayerPart.VALUES) {
             AbstractDamageablePart oldPart = before.getFromEnum(part);
             AbstractDamageablePart newPart = after.getFromEnum(part);
             if (oldPart == null || newPart == null) continue;
             float delta = oldPart.currentHealth - newPart.currentHealth;
-            if (delta > 0.001F) {
-                taken += delta;
+            if (delta > 0) taken += delta;
+            if (debug && delta > 0.001F) {
                 parts.add(Text.literal(part.name() + ":")
                         .append(Text.literal(String.format(Locale.ROOT, "%.1f", delta)).formatted(Formatting.GRAY)));
             }
         }
 
-        DamageSource source = event.getSource();
+        if (warn && taken > DANGER_THRESHOLD) {
+            player.sendMessage(Text.literal(describeSource(source)).formatted(Formatting.WHITE)
+                    .append(" (").append(dangerNumber(hit.amount())).append(") 造成了 (")
+                    .append(dangerNumber(taken)).append(") 点结算伤害"), false);
+        }
+        if (!debug) return;
+
         send(player, "结算伤害", damageDetails(taken, source.getName())
                 .append(" | 未分摊:").append(number(event.getUndistributedDamage()))
                 .append(" | 各部位:").append(parts.isEmpty() ? Text.literal("-") : Texts.join(parts, Text.literal(", ")))
@@ -91,7 +115,7 @@ public final class IncomingDamageDisplayHandler {
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof PlayerEntity player) || !shouldShow(player)) return;
+        if (!(event.getEntity() instanceof PlayerEntity player) || !shouldShowDebug(player)) return;
         if (shownActual || !player.getUuid().equals(lastHurtPlayer)
                 || player.getWorld().getTime() != lastHurtTick) return;
         float actual = Math.max(0, Math.min(lastRawAmount, lastPartHealth));
@@ -103,7 +127,7 @@ public final class IncomingDamageDisplayHandler {
     }
 
     public static void onSetHealth(PlayerEntity player, float target) {
-        if (!shouldShow(player)) return;
+        if (!shouldShowDebug(player)) return;
         float original = player.getHealth();
         float delta = target - original;
         if (Math.abs(delta) < 0.001F) return;
@@ -114,8 +138,13 @@ public final class IncomingDamageDisplayHandler {
                 .append(" | 数值:").append(incomingNumber(delta, "%+.2f")));
     }
 
-    private static boolean shouldShow(PlayerEntity player) {
-        if (!BCConfig.DamageDisplayHurt.getBooleanValue() || player.getWorld().isClient()) return false;
+    private static boolean shouldShowDebug(PlayerEntity player) {
+        return BCConfig.DamageDisplayHurt.getBooleanValue() && isTracking(player);
+    }
+
+    private static boolean isTracking(PlayerEntity player) {
+        if (player.getWorld().isClient()) return false;
+        if (!BCConfig.DamageDisplayHurt.getBooleanValue() && !BCConfig.DangerTracker.getBooleanValue()) return false;
         MinecraftClient client = MinecraftClient.getInstance();
         return client.getServer() != null && client.player != null
                 && client.player.getUuid().equals(player.getUuid());
@@ -152,6 +181,10 @@ public final class IncomingDamageDisplayHandler {
 
     private static Text number(float value) {
         return Text.literal(String.format(Locale.ROOT, "%.2f", value)).formatted(Formatting.GRAY);
+    }
+
+    private static Text dangerNumber(float value) {
+        return Text.literal(String.format(Locale.ROOT, "%.2f", value)).formatted(Formatting.RED);
     }
 
     private static void send(PlayerEntity player, String tag, Text details) {

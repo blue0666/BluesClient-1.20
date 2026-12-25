@@ -1,5 +1,6 @@
 package com.blue.bluesclient.modmixins;
 
+import com.blue.bluesclient.feat.damagepipeline.EnchantmentSources;
 import net.minecraftforge.fml.loading.FMLLoader;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -12,6 +13,8 @@ public final class BluesClientMixinPlugin implements IMixinConfigPlugin {
 
     private static final String DEV_MIXIN =
             "com.blue.bluesclient.modmixins.qualityequipment.QualityLoaderDevMixin";
+    private static final String JLME_SOURCES =
+            "com.blue.bluesclient.modmixins.jlme.EnchantmentSourceMixin";
 
     @Override
     public void onLoad(String mixinPackage) {}
@@ -25,6 +28,17 @@ public final class BluesClientMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (DEV_MIXIN.equals(mixinClassName)) {
             return !FMLLoader.isProduction();
+        }
+        if (JLME_SOURCES.equals(mixinClassName)) {
+            return FMLLoader.getLoadingModList().getModFileById("jlme") != null
+                    && FMLLoader.getLoadingModList().getModFileById("pml") != null;
+        }
+        if (mixinClassName.startsWith("com.blue.bluesclient.modmixins.pml.")) {
+            return FMLLoader.getLoadingModList().getModFileById("pml") != null;
+        }
+        if (mixinClassName.equals("com.blue.bluesclient.modmixins.spartanweaponry.TagCookingRecipeDevMixin")) {
+            return !FMLLoader.isProduction()
+                    && FMLLoader.getLoadingModList().getModFileById("spartanweaponry") != null;
         }
         if (mixinClassName.startsWith("com.blue.bluesclient.modmixins.kubejs.")) {
             return FMLLoader.getLoadingModList().getModFileById("kubejs") != null
@@ -70,5 +84,7 @@ public final class BluesClientMixinPlugin implements IMixinConfigPlugin {
             ClassNode targetClass,
             String mixinClassName,
             IMixinInfo mixinInfo
-    ) {}
+    ) {
+        if (JLME_SOURCES.equals(mixinClassName)) EnchantmentSources.link(targetClass);
+    }
 }
